@@ -1,0 +1,37 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Install CPU-only PyTorch
+RUN pip install --no-cache-dir \
+    torch==2.9.1 \
+    --index-url https://download.pytorch.org/whl/cpu
+
+# Install backend and inference dependencies
+COPY ui/backend/requirements.txt /app/ui/backend/requirements.txt
+
+RUN pip install --no-cache-dir \
+    "numpy>=2.0,<3.0" \
+    "fastapi>=0.110.0" \
+    "uvicorn[standard]>=0.29.0" \
+    "pydantic>=2.6.0"
+
+# Copy application files
+COPY src/ /app/src/
+COPY ui/backend/ /app/ui/backend/
+COPY ui/ml/ /app/ui/ml/
+
+# Copy trained model and required data
+COPY artifacts/best_model.pt /app/artifacts/best_model.pt
+COPY data/processed/ /app/data/processed/
+COPY ui/data/processed/ /app/ui/data/processed/
+
+ENV PYTHONPATH=/app/ui:/app/src
+
+EXPOSE 8000
+
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

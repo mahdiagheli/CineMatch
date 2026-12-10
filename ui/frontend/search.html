@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch | جست‌وجو و انتخاب فیلم‌های محبوب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/search.css" />
+</head>
+<body>
+
+  <!-- پس‌زمینه سینمایی -->
+  <div class="cinema-backdrop" aria-hidden="true">
+    <div class="orb orb-crimson"></div>
+    <div class="orb orb-gold"></div>
+    <div class="film-grain"></div>
+    <div class="spotlight" id="spotlight"></div>
+  </div>
+
+  <!-- نوار ناوبری -->
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+          <line x1="7" y1="2" x2="7" y2="22"></line>
+          <line x1="17" y1="2" x2="17" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <span class="brand-name">CineMatch</span>
+        <span class="brand-sub">Wide &amp; Deep Recommender</span>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+      <span class="mode-badge" id="connection-badge">
+        <span class="pulse-dot"></span>
+        <span id="connection-text">Mock Mode</span>
+      </span>
+      <a href="index.html" class="btn btn-glass btn-sm">صفحه اصلی</a>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- نوار مراحل (Stepper) -->
+    <nav class="stepper" aria-label="مراحل دریافت پیشنهاد">
+      <a href="profile.html" class="step done">
+        <span class="step-num">✓</span>
+        <span class="step-label">اطلاعات کاربر</span>
+      </a>
+      <div class="step-line done"></div>
+      <div class="step active">
+        <span class="step-num">۲</span>
+        <span class="step-label">انتخاب فیلم‌ها</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <span class="step-num">۳</span>
+        <span class="step-label">۱۰ پیشنهاد ویژه</span>
+      </div>
+    </nav>
+
+    <!-- نوار خلاصه پروفایل کاربر -->
+    <section class="profile-banner glass-panel-sm">
+      <div class="profile-meta">
+        <span class="meta-badge">👤 پروفایل فعال:</span>
+        <span id="profile-summary-text">در حال بارگذاری...</span>
+      </div>
+      <a href="profile.html" class="edit-link">ویرایش اطلاعات کاربر ✎</a>
+    </section>
+
+    <!-- چیدمان اصلی: جست‌وجو + لیست علاقه‌مندی‌ها -->
+    <section class="search-layout">
+      <!-- ستون جست‌وجو -->
+      <div class="glass-panel">
+        <div class="panel-header">
+          <span class="panel-tag">گام ۲ از ۳</span>
+          <h1>جست‌وجو و انتخاب فیلم‌های مورد علاقه</h1>
+          <p>نام فیلم را از دیتاست MovieLens 1M جست‌وجو کنید. شناسه اصلی <code>movie_id</code> استخراج می‌شود و هیچ فیلمی خارج از دیتاست قابل انتخاب نیست.</p>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="movie-search-input"
+            class="search-input"
+            placeholder="نام فیلم را تایپ کنید... (مثلاً Toy Story، Matrix، Godfather)"
+            autocomplete="off"
+          />
+          <button type="button" class="clear-search-btn" id="clear-search-btn" title="پاک کردن جست‌وجو">✕</button>
+        </div>
+
+        <div class="genre-filters" id="genre-filters">
+          <button type="button" class="genre-chip active" data-genre="ALL">همه ژانرها</button>
+          <button type="button" class="genre-chip" data-genre="Action">Action</button>
+          <button type="button" class="genre-chip" data-genre="Drama">Drama</button>
+          <button type="button" class="genre-chip" data-genre="Comedy">Comedy</button>
+          <button type="button" class="genre-chip" data-genre="Sci-Fi">Sci-Fi</button>
+          <button type="button" class="genre-chip" data-genre="Animation">Animation</button>
+          <button type="button" class="genre-chip" data-genre="Thriller">Thriller</button>
+        </div>
+
+        <div class="results-meta">
+          <span id="results-count-label">در حال بارگذاری فیلم‌ها...</span>
+        </div>
+
+        <div class="results-list" id="search-results"></div>
+      </div>
+
+      <!-- ستون علاقه‌مندی‌ها -->
+      <aside class="glass-panel favorites-panel" id="favorites-panel">
+        <div class="fav-header">
+          <div>
+            <h2>فیلم‌های انتخاب‌شده</h2>
+            <span class="fav-subtitle">حداقل ۱ فیلم انتخاب کنید</span>
+          </div>
+          <span class="fav-count-badge" id="fav-count">۰ فیلم</span>
+        </div>
+
+        <div class="fav-list" id="fav-list"></div>
+
+        <div class="payload-preview">
+          <div class="payload-title">شناسه‌های ارسالی به مدل (<code>favorite_movie_ids</code>):</div>
+          <code id="fav-ids-preview">[]</code>
+        </div>
+
+        <div class="fav-actions">
+          <button type="button" class="btn btn-primary btn-full" id="get-recs-btn">
+            <span>دریافت ۱۰ پیشنهاد فیلم</span>
+            <span>✨</span>
+          </button>
+          <button type="button" class="btn btn-glass btn-full btn-sm" id="clear-all-favs-btn">
+            پاک کردن همه انتخاب‌ها
+          </button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- لودینگ -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="reel-spinner"></div>
+    <p class="loading-title">در حال ارسال به لایه Recommender و دریافت ۱۰ پیشنهاد...</p>
+    <span class="loading-sub">لطفاً شکیبا باشید</span>
+  </div>
+
+  <!-- پیام‌های Toast -->
+  <div class="toast-container" id="toast-container"></div>
+<script src="js/config.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch | تکمیل اطلاعات کاربر</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/profile.css" />
+</head>
+<body>
+
+  <!-- پس‌زمینه سینمایی -->
+  <div class="cinema-backdrop" aria-hidden="true">
+    <div class="orb orb-crimson"></div>
+    <div class="orb orb-gold"></div>
+    <div class="film-grain"></div>
+    <div class="spotlight" id="spotlight"></div>
+  </div>
+
+  <!-- نوار ناوبری بالا -->
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+          <line x1="7" y1="2" x2="7" y2="22"></line>
+          <line x1="17" y1="2" x2="17" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <span class="brand-name">CineMatch</span>
+        <span class="brand-sub">Wide &amp; Deep Recommender</span>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+      <span class="mode-badge" id="system-status-badge">
+        <span class="pulse-dot"></span>
+        <span id="system-status-text">Mock Mode</span>
+      </span>
+      <a href="index.html" class="btn btn-glass btn-sm">صفحه اصلی</a>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- نوار مراحل (Stepper) -->
+    <nav class="stepper" aria-label="مراحل دریافت پیشنهاد">
+      <div class="step active">
+        <span class="step-num">۱</span>
+        <span class="step-label">اطلاعات کاربر</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <span class="step-num">۲</span>
+        <span class="step-label">انتخاب فیلم‌ها</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <span class="step-num">۳</span>
+        <span class="step-label">۱۰ پیشنهاد ویژه</span>
+      </div>
+    </nav>
+
+    <!-- چیدمان فرم و پیش‌نمایش زنده -->
+    <section class="profile-layout">
+      <!-- کارت فرم -->
+      <div class="glass-panel form-panel">
+        <div class="panel-header">
+          <div class="panel-top-row">
+            <span class="panel-tag">گام ۱ از ۳</span>
+            <span class="mapping-source-tag" id="mapping-source-tag">منبع نگاشت: در حال بررسی...</span>
+          </div>
+          <h1>اطلاعات اولیه کاربر</h1>
+          <p>ویژگی‌های <strong>Age</strong>، <strong>Gender</strong> و <strong>Occupation</strong> مطابق نگاشت‌های واقعی پروژه (<code>mappings.json</code>) به کدهای عددی مدل تبدیل می‌شوند.</p>
+        </div>
+
+        <form id="profile-form" novalidate>
+          <!-- ۱. سن -->
+          <div class="field-block" id="block-age">
+            <div class="field-title-row">
+              <label>۱. بازه سنی (Age)</label>
+              <span class="field-hint">انتخاب الزامی</span>
+            </div>
+            <div class="age-grid" id="age-grid"></div>
+          </div>
+
+          <!-- ۲. جنسیت -->
+          <div class="field-block" id="block-gender">
+            <div class="field-title-row">
+              <label>۲. جنسیت (Gender)</label>
+              <span class="field-hint">انتخاب الزامی</span>
+            </div>
+            <div class="gender-grid" id="gender-grid"></div>
+          </div>
+
+          <!-- ۳. شغل -->
+          <div class="field-block" id="block-occ">
+            <div class="field-title-row">
+              <label for="occ-select">۳. شغل (Occupation)</label>
+              <span class="field-hint">مطابق دسته‌های MovieLens 1M</span>
+            </div>
+
+            <div class="quick-occ" id="quick-occ" aria-label="انتخاب سریع شغل"></div>
+
+            <div class="select-wrapper">
+              <select id="occ-select" class="select-input">
+                <option value="">-- انتخاب شغل از فهرست کامل --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a href="index.html" class="btn btn-glass">
+              <span>→ بازگشت به خانه</span>
+            </a>
+            <button type="submit" class="btn btn-primary">
+              <span>ثبت و انتخاب فیلم‌های محبوب</span>
+              <span>←</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- کارت پیش‌نمایش زنده -->
+      <aside class="glass-panel preview-panel">
+        <div class="preview-header">
+          <div class="avatar-ring" id="preview-avatar">👤</div>
+          <div>
+            <h3>خلاصه پروفایل کاربر</h3>
+            <span class="preview-sub">ورودی استاندارد لایه Recommender</span>
+          </div>
+        </div>
+
+        <div class="preview-rows">
+          <div class="preview-row">
+            <span class="p-key">سن (Age)</span>
+            <span class="p-val" id="prev-age-label">انتخاب نشده</span>
+          </div>
+          <div class="preview-row">
+            <span class="p-key">جنسیت (Gender)</span>
+            <span class="p-val" id="prev-gender-label">انتخاب نشده</span>
+          </div>
+          <div class="preview-row">
+            <span class="p-key">شغل (Occupation)</span>
+            <span class="p-val" id="prev-occ-label">انتخاب نشده</span>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-title">کدهای عددی ارسالی به API مدل:</div>
+          <pre id="mapping-json-preview">{
+  "age_idx": null,
+  "gender_idx": null,
+  "occ_idx": null
+}</pre>
+        </div>
+
+        <div class="completion-wrap">
+          <div class="completion-top">
+            <span>میزان تکمیل فرم</span>
+            <strong id="completion-percent">0%</strong>
+          </div>
+          <div class="completion-bar">
+            <div class="completion-fill" id="completion-fill"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- پیام‌های Toast -->
+  <div class="toast-container" id="toast-container"></div>
+<script src="js/config.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/profile.js" defer></script>
+</body>
+</html>

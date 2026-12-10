@@ -1,0 +1,13 @@
+# Dataset and preprocessing
+/data/                    @SamyarReshkin
+/src/cinematch/data/      @SamyarReshkin
+
+# Model and training
+/src/cinematch/models/    @mahdiagheli
+/src/cinematch/training/  @mahdiagheli
+
+# User interface
+/ui/                      @Arvinrenger
+
+# Project-wide configuration
+/docker-compose.yml       @mahdiagheli

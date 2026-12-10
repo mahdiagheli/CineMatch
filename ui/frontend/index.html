@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch | سیستم هوشمند پیشنهاد فیلم</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- پس‌زمینه سینمایی و افکت‌های نوری -->
+  <div class="cinema-backdrop" aria-hidden="true">
+    <div class="orb orb-crimson"></div>
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-indigo"></div>
+    <div class="film-grain"></div>
+    <div class="spotlight" id="spotlight"></div>
+  </div>
+
+  <!-- نوار ناوبری بالا -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+          <line x1="7" y1="2" x2="7" y2="22"></line>
+          <line x1="17" y1="2" x2="17" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <line x1="2" y1="7" x2="7" y2="7"></line>
+          <line x1="2" y1="17" x2="7" y2="17"></line>
+          <line x1="17" y1="17" x2="22" y2="17"></line>
+          <line x1="17" y1="7" x2="22" y2="7"></line>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <span class="brand-name">CineMatch</span>
+        <span class="brand-sub">Wide &amp; Deep Recommender</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="ناوبری صفحه اصلی">
+      <a href="#how-it-works" class="nav-link">نحوه کار</a>
+      <a href="#architecture" class="nav-link">معماری و قرارداد</a>
+      <a href="#showcase" class="nav-link">فیلم‌های دیتاست</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span class="mode-badge" id="system-status-badge" title="وضعیت اتصال به API مدل">
+        <span class="pulse-dot"></span>
+        <span id="system-status-text">Mock Mode</span>
+      </span>
+      <a href="profile.html" class="btn btn-sm btn-primary">شروع کنید</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- بخش معرفی اصلی (Hero) -->
+    <section class="hero container">
+      <div class="hero-content reveal">
+        <div class="hero-kicker">
+          <span class="kicker-star">✦</span>
+          <span>پیشنهادگر هوشمند کاربران جدید (Cold-Start) • MovieLens 1M</span>
+        </div>
+
+        <h1 class="hero-title">
+          ۱۰ فیلم بعدی‌ات را با
+          <span class="gradient-text">CineMatch</span>
+          کشف کن
+        </h1>
+
+        <p class="hero-description">
+          <strong>CineMatch</strong> یک سیستم توصیه‌گر فیلم مبتنی بر یادگیری عمیق (<strong>Wide &amp; Deep</strong>) است. بدون نیاز به سابقه قبلی در سامانه، کافیست مشخصات اولیه و چند فیلم محبوبت را انتخاب کنی تا ۱۰ پیشنهاد شخصی‌سازی‌شده همراه با امتیاز تطابق دریافت کنی.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="profile.html" class="btn btn-primary btn-lg" id="start-btn">
+            <span>شروع و دریافت پیشنهادها</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </a>
+          <a href="#how-it-works" class="btn btn-glass btn-lg">
+            <span>نحوه دریافت پیشنهادها</span>
+          </a>
+        </div>
+
+        <!-- دسترسی سریع در صورتی که کاربر قبلاً پروفایل پر کرده باشد -->
+        <div class="resume-hint" id="resume-hint" hidden>
+          <span>پروفایل قبلی شما آماده است:</span>
+          <a href="search.html">رفتن مستقیم به انتخاب فیلم‌ها ←</a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span class="trust-check">✓</span>
+            <span>مدل PyTorch (Wide &amp; Deep)</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-check">✓</span>
+            <span>جست‌وجو از دیتاست واقعی</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-check">✓</span>
+            <span>خروجی Top-10 مرتب با Score</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- نمایش سه‌بعدی تعاملی کارت‌ها -->
+      <div class="hero-visual reveal" style="--delay: 120ms;">
+        <div class="poster-stage" id="poster-stage" title="برای تعویض کارت کلیک کنید">
+          <div class="poster-glow"></div>
+
+          <article class="poster-card pos-back" data-card>
+            <div class="poster-glare"></div>
+            <div class="poster-top">
+              <span class="poster-score">Score: 0.89</span>
+              <span class="poster-id">movie_id: 2571</span>
+            </div>
+            <div class="poster-art art-matrix">
+              <span class="art-emoji">🕶️</span>
+              <span class="art-tag">ACTION • SCI-FI</span>
+            </div>
+            <div class="poster-bottom">
+              <h3>Matrix, The (1999)</h3>
+              <p>تطابق بالا با سلیقه علمی‌تخیلی</p>
+            </div>
+          </article>
+
+          <article class="poster-card pos-mid" data-card>
+            <div class="poster-glare"></div>
+            <div class="poster-top">
+              <span class="poster-score">Score: 0.92</span>
+              <span class="poster-id">movie_id: 318</span>
+            </div>
+            <div class="poster-art art-shawshank">
+              <span class="art-emoji">🎞️</span>
+              <span class="art-tag">DRAMA • CLASSIC</span>
+            </div>
+            <div class="poster-bottom">
+              <h3>Shawshank Redemption, The (1994)</h3>
+              <p>امتیاز بالای مدل برای ژانر درام</p>
+            </div>
+          </article>
+
+          <article class="poster-card pos-front" data-card>
+            <div class="poster-glare"></div>
+            <div class="poster-top">
+              <span class="poster-score gold">★ Score: 0.96</span>
+              <span class="poster-id">movie_id: 1</span>
+            </div>
+            <div class="poster-art art-toystory">
+              <span class="art-emoji">🚀</span>
+              <span class="art-tag">ANIMATION • COMEDY</span>
+            </div>
+            <div class="poster-bottom">
+              <h3>Toy Story (1995)</h3>
+              <p>نمونه خروجی رتبه‌بندی‌شده مدل</p>
+            </div>
+          </article>
+        </div>
+        <p class="stage-hint">موس را حرکت دهید یا روی کارت کلیک کنید ↻</p>
+      </div>
+    </section>
+
+    <!-- نوار آمار پروژه -->
+    <section class="stats-section container reveal">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" data-target="1000209" data-suffix="+">0</div>
+          <div class="stat-label">تعامل واقعی در MovieLens 1M</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-movies-count" data-target="3883" data-suffix="+">0</div>
+          <div class="stat-label">فیلم موجود در دیتاست</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" data-target="10" data-suffix="">0</div>
+          <div class="stat-label">پیشنهاد برتر با Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" data-target="3" data-suffix="">0</div>
+          <div class="stat-label">گام ساده تا دریافت نتایج</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- توضیح نحوه دریافت پیشنهادها -->
+    <section class="steps-section container" id="how-it-works">
+      <div class="section-heading reveal">
+        <span class="section-tag">نحوه دریافت پیشنهادها</span>
+        <h2>از ورود کاربر تا ۱۰ پیشنهاد دقیق در ۳ مرحله</h2>
+        <p>تمام ورودی‌ها اعتبارسنجی شده و مطابق نگاشت‌های استاندارد پروژه به لایه توصیه‌گر ارسال می‌شوند.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card reveal" style="--delay: 0ms;">
+          <div class="step-number">01</div>
+          <div class="step-icon">👤</div>
+          <h3>اطلاعات اولیه کاربر</h3>
+          <p>انتخاب <strong>Age</strong>، <strong>Gender</strong> و <strong>Occupation</strong> مطابق نگاشت‌های واقعی پروژه و تبدیل به کدهای عددی مدل.</p>
+        </article>
+
+        <article class="step-card reveal" style="--delay: 120ms;">
+          <div class="step-number">02</div>
+          <div class="step-icon">🔍</div>
+          <h3>جست‌وجو و انتخاب Favoriteها</h3>
+          <p>جست‌وجوی نام فیلم در دیتاست <code>movies.csv</code>، جلوگیری از انتخاب تکراری و استخراج شناسه اصلی <code>movie_id</code>.</p>
+        </article>
+
+        <article class="step-card reveal" style="--delay: 240ms;">
+          <div class="step-number">03</div>
+          <div class="step-icon">🎯</div>
+          <h3>دریافت ۱۰ فیلم پیشنهادی</h3>
+          <p>ارسال داده‌ها به لایه Recommender (از Mock تا API مدل Wide &amp; Deep) و نمایش نتایج مرتب‌شده بر اساس <code>Score</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- بخش معماری و تفکیک مسئولیت‌ها -->
+    <section class="features-section container" id="architecture">
+      <div class="features-box reveal">
+        <div class="features-info">
+          <span class="section-tag">معماری استاندارد پروژه</span>
+          <h2>طراحی‌شده برای اتصال بی‌دردسر به مدل</h2>
+          <p>
+            لایه رابط کاربری کاملاً از منطق PyTorch جداست. تمام تعاملات از طریق قرارداد استاندارد REST API انجام می‌شود تا هنگام اتصال به FastAPI مدل نفر دوم، هیچ بخشی از UI نیاز به تغییر نداشته باشد.
+          </p>
+          <a href="profile.html" class="btn btn-primary">شروع تست سیستم ←</a>
+        </div>
+
+        <div class="features-list">
+          <div class="feature-row">
+            <span class="f-icon">🆔</span>
+            <div>
+              <h4>تفکیک <code>movie_id</code> و <code>movie_idx</code></h4>
+              <p>رابط کاربری فقط <code>movie_id</code> اصلی MovieLens را ارسال می‌کند و تبدیل به <code>movie_idx</code> بر عهده لایه Inference مدل است.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <span class="f-icon">🔗</span>
+            <div>
+              <h4>نگاشت‌های استاندارد کاربر</h4>
+              <p>کدهای <code>age_idx</code>، <code>gender_idx</code> و <code>occ_idx</code> بدون تعریف دلخواه و دقیقاً مطابق نگاشت پروژه ارسال می‌شوند.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <span class="f-icon">🧪</span>
+            <div>
+              <h4>حالت آزمایشی (Mock Mode) شفاف</h4>
+              <p>تا پیش از اتصال نهایی مدل، کل سناریو با دیتای واقعی فیلم‌ها و خروجی آزمایشی قابل تست و ارائه دانشگاهی است.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- نوار فیلم دوطرفه -->
+    <section class="marquee-section" id="showcase">
+      <div class="film-perforations"></div>
+
+      <div class="marquee-wrapper">
+        <div class="marquee-track track-left">
+          <div class="film-chip"><span>#1</span> Toy Story (1995)</div>
+          <div class="film-chip"><span>#260</span> Star Wars: Episode IV (1977)</div>
+          <div class="film-chip"><span>#318</span> Shawshank Redemption, The (1994)</div>
+          <div class="film-chip"><span>#356</span> Forrest Gump (1994)</div>
+          <div class="film-chip"><span>#480</span> Jurassic Park (1993)</div>
+          <div class="film-chip"><span>#589</span> Terminator 2 (1991)</div>
+          <div class="film-chip"><span>#858</span> Godfather, The (1972)</div>
+          <div class="film-chip"><span>#1</span> Toy Story (1995)</div>
+          <div class="film-chip"><span>#260</span> Star Wars: Episode IV (1977)</div>
+          <div class="film-chip"><span>#318</span> Shawshank Redemption, The (1994)</div>
+          <div class="film-chip"><span>#356</span> Forrest Gump (1994)</div>
+          <div class="film-chip"><span>#480</span> Jurassic Park (1993)</div>
+          <div class="film-chip"><span>#589</span> Terminator 2 (1991)</div>
+          <div class="film-chip"><span>#858</span> Godfather, The (1972)</div>
+        </div>
+      </div>
+
+      <div class="marquee-wrapper">
+        <div class="marquee-track track-right">
+          <div class="film-chip"><span>#1196</span> Empire Strikes Back (1980)</div>
+          <div class="film-chip"><span>#1270</span> Back to the Future (1985)</div>
+          <div class="film-chip"><span>#1721</span> Titanic (1997)</div>
+          <div class="film-chip"><span>#2028</span> Saving Private Ryan (1998)</div>
+          <div class="film-chip"><span>#2571</span> Matrix, The (1999)</div>
+          <div class="film-chip"><span>#2762</span> Sixth Sense, The (1999)</div>
+          <div class="film-chip"><span>#2959</span> Fight Club (1999)</div>
+          <div class="film-chip"><span>#1196</span> Empire Strikes Back (1980)</div>
+          <div class="film-chip"><span>#1270</span> Back to the Future (1985)</div>
+          <div class="film-chip"><span>#1721</span> Titanic (1997)</div>
+          <div class="film-chip"><span>#2028</span> Saving Private Ryan (1998)</div>
+          <div class="film-chip"><span>#2571</span> Matrix, The (1999)</div>
+          <div class="film-chip"><span>#2762</span> Sixth Sense, The (1999)</div>
+          <div class="film-chip"><span>#2959</span> Fight Club (1999)</div>
+        </div>
+      </div>
+
+      <div class="film-perforations"></div>
+    </section>
+
+    <!-- فراخوان نهایی -->
+    <section class="final-cta container reveal">
+      <div class="cta-banner">
+        <h2>آماده‌اید پیشنهادهای شخصی‌سازی‌شده خود را ببینید؟</h2>
+        <p>مشخصات اولیه را وارد کنید، فیلم‌های محبوبتان را انتخاب کنید و ۱۰ پیشنهاد برتر CineMatch را دریافت کنید.</p>
+        <a href="profile.html" class="btn btn-primary btn-lg">ورود به مرحله اول ←</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>CineMatch</strong> • سیستم توصیه‌گر فیلم مبتنی بر Wide &amp; Deep و دیتاست MovieLens 1M</p>
+      <span class="footer-note">Frontend Layer (HTML / CSS / JS)</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

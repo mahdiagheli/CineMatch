@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch | ۱۰ فیلم پیشنهادی شما</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/results.css" />
+</head>
+<body>
+
+  <!-- پس‌زمینه سینمایی -->
+  <div class="cinema-backdrop" aria-hidden="true">
+    <div class="orb orb-crimson"></div>
+    <div class="orb orb-gold"></div>
+    <div class="film-grain"></div>
+    
+    <div class="spotlight" id="spotlight"></div>
+  </div>
+
+  <!-- نوار ناوبری -->
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+          <line x1="7" y1="2" x2="7" y2="22"></line>
+          <line x1="17" y1="2" x2="17" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <span class="brand-name">CineMatch</span>
+        <span class="brand-sub">Wide &amp; Deep Recommender</span>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+      <span class="mode-badge" id="nav-mode-badge">
+        <span class="pulse-dot"></span>
+        <span id="nav-mode-text">Mock Mode</span>
+      </span>
+      <a href="index.html" class="btn btn-glass btn-sm">صفحه اصلی</a>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- نوار مراحل (Stepper) -->
+    <nav class="stepper" aria-label="مراحل دریافت پیشنهاد">
+      <a href="profile.html" class="step done">
+        <span class="step-num">✓</span>
+        <span class="step-label">اطلاعات کاربر</span>
+      </a>
+      <div class="step-line done"></div>
+      <a href="search.html" class="step done">
+        <span class="step-num">✓</span>
+        <span class="step-label">انتخاب فیلم‌ها</span>
+      </a>
+      <div class="step-line done"></div>
+      <div class="step active">
+        <span class="step-num">۳</span>
+        <span class="step-label">۱۰ پیشنهاد ویژه</span>
+      </div>
+    </nav>
+
+    <!-- هدر نتایج و بنر وضعیت Mock/Model -->
+    <section class="results-header glass-panel">
+      <div class="header-main">
+        <div>
+          <span class="panel-tag">گام ۳ از ۳ • خروجی Top-10</span>
+          <h1>۱۰ فیلم پیشنهادی برای شما</h1>
+          <p class="summary-line" id="user-summary-text">در حال آماده‌سازی خلاصه پروفایل...</p>
+        </div>
+
+        <div class="mode-alert" id="mode-alert-banner">
+          <span class="alert-icon" id="mode-alert-icon">🧪</span>
+          <div>
+            <strong id="mode-alert-title">حالت آزمایشی (Mock Mode)</strong>
+            <p id="mode-alert-desc">این نتایج آزمایشی هستند و پس از اتصال API نهایی با خروجی مدل واقعی جایگزین می‌شوند.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- نمایش فیلم‌های انتخاب‌شده کاربر -->
+      <div class="fav-summary-row" id="fav-summary-row">
+        <span class="fav-row-label">بر اساس علاقه‌مندی‌های شما:</span>
+        <div class="fav-chips-wrap" id="selected-fav-chips"></div>
+      </div>
+
+      <div class="header-actions">
+        <a href="search.html" class="btn btn-primary">
+          <span>→ بازگشت و تغییر Favoriteها</span>
+        </a>
+        <a href="profile.html" class="btn btn-glass">
+          <span>ویرایش اطلاعات کاربر</span>
+        </a>
+        <button type="button" class="btn btn-glass" id="refresh-recs-btn">
+          <span>محاسبه مجدد ↻</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- گرید ۱۰ فیلم پیشنهادی -->
+    <section id="results-container">
+      <div class="rec-grid" id="rec-grid"></div>
+    </section>
+  </main>
+
+  <!-- لودینگ -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="reel-spinner"></div>
+    <p class="loading-title">در حال دریافت پیشنهادهای جدید...</p>
+  </div>
+
+  <!-- پیام‌های Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/results.js" defer></script>
+</body>
+</html>
